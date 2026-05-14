@@ -1,0 +1,15 @@
+/* ===================================================================
+   Kora Events — Fonts
+   ===================================================================
+   Importa las tres familias del sistema desde Google Fonts.
+   Incluir SEGUNDO, después de tokens.css.
+   =================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* Smoothing global para que las cursivas serif se vean limpias */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}

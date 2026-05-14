@@ -1,0 +1,1178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Kora Events — Guía de marca y diseño</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* core palette */
+    --neon: #34ff5a;
+    --neon-soft: #7cff95;
+    --neon-deep: #18b73a;
+
+    --leaf-900: #04110a;
+    --leaf-800: #061a0c;
+    --leaf-700: #0a1e10;
+    --leaf-600: #0f2c18;
+    --leaf-500: #163d23;
+    --leaf-400: #2d6a3a;
+
+    --paper-50:  #f8f5ee;
+    --paper-100: #f4efe6;
+    --paper-200: #e6ddc8;
+    --paper-300: #cdbfa6;
+    --paper-400: #9b8f78;
+
+    --ink-700: rgba(244, 239, 230, 0.78);
+    --ink-500: rgba(244, 239, 230, 0.58);
+    --ink-300: rgba(244, 239, 230, 0.32);
+    --line:    rgba(244, 239, 230, 0.12);
+    --line-strong: rgba(244, 239, 230, 0.22);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--leaf-900);
+    color: var(--paper-100);
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-weight: 300;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--neon-soft); text-decoration: none; }
+  ::selection { background: var(--neon); color: var(--leaf-900); }
+
+  /* ============ layout shell ============ */
+  .wrap { width: min(1200px, 100% - 64px); margin: 0 auto; }
+
+  /* ============ topbar ============ */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(4, 17, 10, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 0;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-family: 'Jost'; font-weight: 500;
+    letter-spacing: 0.32em; text-transform: uppercase;
+    font-size: 12px; color: var(--paper-100);
+  }
+  .brand .neon-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--neon);
+    box-shadow: 0 0 10px var(--neon), 0 0 22px var(--neon-soft);
+  }
+  .topnav {
+    display: flex; gap: 28px;
+    font-family: 'Jost'; font-size: 11px;
+    letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--ink-700);
+  }
+  .topnav a:hover { color: var(--neon-soft); }
+
+  /* ============ hero ============ */
+  .hero {
+    position: relative;
+    padding: 120px 0 110px;
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(60% 80% at 80% 30%, rgba(52, 255, 90, 0.10) 0%, transparent 60%),
+      radial-gradient(40% 60% at 10% 90%, rgba(45, 106, 58, 0.30) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'Jost'; font-size: 12px;
+    letter-spacing: 0.42em; text-transform: uppercase;
+    color: var(--neon); margin-bottom: 28px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .hero-eyebrow .line { width: 56px; height: 1px; background: var(--neon); opacity: 0.7; }
+  .hero h1 {
+    font-family: 'Cormorant Garamond';
+    font-weight: 500;
+    font-size: clamp(54px, 7vw, 96px);
+    line-height: 0.98;
+    letter-spacing: -0.012em;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .hero h1 em {
+    font-style: italic; font-weight: 400;
+    color: var(--neon-soft);
+    text-shadow: 0 0 30px rgba(52, 255, 90, 0.3);
+  }
+  .hero-sub {
+    margin-top: 32px;
+    max-width: 620px;
+    font-size: 18px;
+    color: var(--ink-700);
+  }
+  .hero-meta {
+    margin-top: 56px;
+    display: flex; gap: 56px; flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    padding-top: 28px;
+  }
+  .meta-item .lbl {
+    font-family: 'Jost'; font-size: 10px;
+    letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--ink-500); margin-bottom: 6px;
+  }
+  .meta-item .val { font-size: 15px; color: var(--paper-100); }
+
+  /* ============ section frame ============ */
+  section.s {
+    padding: 110px 0;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .s-head {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 64px;
+    margin-bottom: 72px;
+    align-items: start;
+  }
+  .s-num {
+    font-family: 'Jost'; font-size: 12px;
+    letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--neon);
+    display: flex; align-items: center; gap: 12px;
+    padding-top: 8px;
+  }
+  .s-num .glyph {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--neon);
+    box-shadow: 0 0 10px var(--neon);
+  }
+  .s-title {
+    font-family: 'Cormorant Garamond';
+    font-weight: 500;
+    font-size: 48px;
+    line-height: 1.05;
+    letter-spacing: -0.005em;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+  .s-title em { font-style: italic; color: var(--neon-soft); font-weight: 400; }
+  .s-desc {
+    font-size: 16px; color: var(--ink-700);
+    max-width: 640px;
+    text-wrap: pretty;
+  }
+
+  /* ============ generic utils ============ */
+  .row { display: grid; gap: 24px; }
+  .card {
+    background: linear-gradient(180deg, var(--leaf-700) 0%, var(--leaf-800) 100%);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 28px;
+  }
+  .card .lbl {
+    font-family: 'Jost'; font-size: 10px;
+    letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--ink-500);
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+
+  /* ============ ESSENCE ============ */
+  .essence-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .pillar { padding: 32px; border: 1px solid var(--line); border-radius: 4px; background: var(--leaf-800); }
+  .pillar-num {
+    font-family: 'Cormorant Garamond'; font-style: italic;
+    font-size: 32px; color: var(--neon-soft);
+    line-height: 1; margin-bottom: 22px;
+  }
+  .pillar-name {
+    font-family: 'Jost'; font-size: 11px; font-weight: 500;
+    letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--paper-100); margin-bottom: 12px;
+  }
+  .pillar-body { font-size: 15px; color: var(--ink-700); line-height: 1.55; }
+
+  .voice {
+    margin-top: 64px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    border: 1px solid var(--line); border-radius: 4px;
+    overflow: hidden;
+  }
+  .voice-col { padding: 32px 36px; }
+  .voice-col + .voice-col { border-left: 1px solid var(--line); }
+  .voice-col h4 {
+    font-family: 'Jost'; font-size: 11px;
+    letter-spacing: 0.32em; text-transform: uppercase;
+    margin: 0 0 18px; color: var(--ink-500);
+  }
+  .voice-col h4 .check { color: var(--neon); margin-right: 8px; }
+  .voice-col h4 .cross { color: #ff7a7a; margin-right: 8px; }
+  .voice-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .voice-col li {
+    font-family: 'Cormorant Garamond'; font-style: italic;
+    font-size: 18px; color: var(--paper-100);
+  }
+  .voice-col.no li { color: var(--ink-500); text-decoration: line-through; text-decoration-color: rgba(255,122,122,0.4); }
+
+  /* ============ LOGO ============ */
+  .logo-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
+  .logo-frame {
+    background: var(--leaf-800);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 0;
+    aspect-ratio: 16 / 10;
+    position: relative;
+    overflow: hidden;
+  }
+  .logo-frame img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center 38%;
+  }
+  .logo-frame.alt {
+    background: var(--paper-100);
+    display: grid; place-items: center;
+    aspect-ratio: 1;
+  }
+  .logo-frame.alt .mono-mark {
+    font-family: 'Cormorant Garamond';
+    color: var(--leaf-900);
+    text-align: center;
+  }
+  .logo-frame.alt .mono-mark .k {
+    font-size: 96px; line-height: 1; letter-spacing: -0.02em; font-weight: 500;
+  }
+  .logo-frame.alt .mono-mark .t {
+    font-family: 'Jost'; font-size: 12px;
+    letter-spacing: 0.42em; text-transform: uppercase;
+    margin-top: 8px; color: var(--leaf-800);
+  }
+  .logo-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .logo-rules .card { padding: 22px; }
+  .logo-rules .card .ttl {
+    font-family: 'Jost'; font-size: 11px;
+    letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--paper-100); margin-bottom: 8px;
+  }
+  .logo-rules .card .body { font-size: 13px; color: var(--ink-700); }
+
+  /* ============ COLOR ============ */
+  .palette { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 18px; }
+  .swatch-block { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .swatch {
+    border-radius: 4px;
+    padding: 20px 18px;
+    min-height: 132px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    border: 1px solid var(--line);
+  }
+  .swatch .name {
+    font-family: 'Jost'; font-size: 10px;
+    letter-spacing: 0.28em; text-transform: uppercase;
+  }
+  .swatch .hex { font-family: 'JetBrains Mono'; font-size: 12px; }
+  .swatch.neon { background: var(--neon); color: var(--leaf-900); border-color: var(--neon); box-shadow: 0 0 30px rgba(52,255,90,0.25); }
+  .swatch.neon-soft { background: var(--neon-soft); color: var(--leaf-900); }
+  .swatch.neon-deep { background: var(--neon-deep); color: var(--paper-100); }
+  .swatch.leaf-900 { background: var(--leaf-900); color: var(--paper-100); }
+  .swatch.leaf-800 { background: var(--leaf-800); color: var(--paper-100); }
+  .swatch.leaf-700 { background: var(--leaf-700); color: var(--paper-100); }
+  .swatch.leaf-600 { background: var(--leaf-600); color: var(--paper-100); }
+  .swatch.leaf-500 { background: var(--leaf-500); color: var(--paper-100); }
+  .swatch.leaf-400 { background: var(--leaf-400); color: var(--paper-100); }
+  .swatch.paper-50 { background: var(--paper-50); color: var(--leaf-900); }
+  .swatch.paper-100 { background: var(--paper-100); color: var(--leaf-900); }
+  .swatch.paper-200 { background: var(--paper-200); color: var(--leaf-900); }
+  .swatch.paper-300 { background: var(--paper-300); color: var(--leaf-900); }
+
+  .color-meta {
+    margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .color-meta .card { padding: 22px; }
+  .color-meta .card .ttl {
+    font-family: 'Jost'; font-size: 10px;
+    letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--ink-500); margin-bottom: 12px;
+  }
+  .color-meta .card .ratio {
+    font-family: 'Cormorant Garamond'; font-style: italic;
+    font-size: 42px; line-height: 1; margin-bottom: 8px;
+  }
+  .color-meta .card .body { font-size: 13px; color: var(--ink-700); }
+
+  /* ============ TYPOGRAPHY ============ */
+  .type-stack { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .type-row {
+    display: grid; grid-template-columns: 280px 1fr; gap: 0;
+    padding: 36px 40px;
+    background: var(--leaf-800);
+  }
+  .type-row + .type-row { border-top: 1px solid var(--line); }
+  .type-meta { display: flex; flex-direction: column; gap: 6px; padding-right: 24px; }
+  .type-meta .label {
+    font-family: 'Jost'; font-size: 10px;
+    letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--neon);
+  }
+  .type-meta .family { font-family: 'Jost'; font-size: 16px; color: var(--paper-100); font-weight: 500; }
+  .type-meta .specs { font-family: 'JetBrains Mono'; font-size: 11px; color: var(--ink-500); margin-top: 4px; }
+  .type-sample.serif {
+    font-family: 'Cormorant Garamond'; font-weight: 500;
+    font-size: 56px; line-height: 1.02; letter-spacing: -0.005em;
+  }
+  .type-sample.serif em { font-style: italic; font-weight: 400; color: var(--neon-soft); }
+  .type-sample.jost {
+    font-family: 'Jost'; font-weight: 500;
+    font-size: 14px; letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--paper-100);
+  }
+  .type-sample.outfit {
+    font-family: 'Outfit'; font-weight: 300;
+    font-size: 17px; line-height: 1.55; color: var(--ink-700);
+    max-width: 560px;
+  }
+
+  .type-scale {
+    margin-top: 32px;
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+  }
+  .scale {
+    background: var(--leaf-800); border: 1px solid var(--line);
+    border-radius: 4px; padding: 18px;
+  }
+  .scale .step { font-family: 'JetBrains Mono'; font-size: 11px; color: var(--neon); }
+  .scale .px { font-family: 'JetBrains Mono'; font-size: 11px; color: var(--ink-500); margin-top: 2px; }
+  .scale .demo { font-family: 'Cormorant Garamond'; color: var(--paper-100); margin-top: 14px; line-height: 1; }
+
+  /* ============ COMPONENTS ============ */
+  .comp-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  }
+  .comp {
+    background: var(--leaf-800);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 36px;
+    display: flex; flex-direction: column; gap: 22px;
+  }
+  .comp .ttl {
+    font-family: 'Jost'; font-size: 11px;
+    letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--ink-500);
+  }
+  .comp .ttl .num { color: var(--neon); margin-right: 8px; }
+  .comp-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+
+  /* buttons */
+  .btn {
+    font-family: 'Jost'; font-size: 12px; font-weight: 500;
+    letter-spacing: 0.24em; text-transform: uppercase;
+    padding: 14px 24px;
+    border-radius: 999px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: all 0.2s ease;
+  }
+  .btn.primary {
+    background: var(--neon); color: var(--leaf-900);
+    box-shadow: 0 0 24px rgba(52,255,90,0.25);
+  }
+  .btn.primary:hover { background: var(--neon-soft); box-shadow: 0 0 32px rgba(52,255,90,0.5); }
+  .btn.ghost {
+    background: transparent; color: var(--paper-100);
+    border-color: var(--line-strong);
+  }
+  .btn.ghost:hover { border-color: var(--neon); color: var(--neon-soft); }
+  .btn.link {
+    background: transparent; color: var(--neon-soft); padding: 8px 0;
+    letter-spacing: 0.2em;
+    border-bottom: 1px solid var(--neon-soft); border-radius: 0;
+  }
+  .btn .arrow { width: 14px; height: 10px; }
+
+  /* inputs */
+  .input-field {
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    color: var(--paper-100);
+    font-family: 'Outfit'; font-size: 14px;
+    padding: 14px 18px;
+    border-radius: 4px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .input-field::placeholder { color: var(--ink-500); }
+  .input-field:focus { border-color: var(--neon); }
+  .input-row {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    width: 100%;
+  }
+  .input-row .input-field { flex: 1; min-width: 0; }
+  .input-row .btn.primary { padding: 14px 22px; }
+
+  /* tag badges */
+  .tag {
+    font-family: 'Outfit'; font-weight: 400; font-size: 12px;
+    letter-spacing: 0.04em;
+    padding: 7px 13px; border-radius: 999px;
+    background: rgba(244, 239, 230, 0.04);
+    border: 1px solid var(--line);
+    color: var(--paper-100);
+  }
+  .tag.neon {
+    background: rgba(52,255,90,0.08);
+    color: var(--neon-soft);
+    border-color: rgba(52,255,90,0.3);
+  }
+
+  /* tier card */
+  .tier-stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: 100%; }
+  .tier-card {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 22px;
+    background: var(--leaf-700);
+    display: flex; flex-direction: column; gap: 8px;
+    position: relative;
+  }
+  .tier-card.featured { border-color: rgba(52,255,90,0.4); box-shadow: inset 0 0 24px rgba(52,255,90,0.05); }
+  .tier-card .tk {
+    font-family: 'Jost'; font-size: 10px;
+    letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--ink-500);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .tier-card .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--neon); box-shadow: 0 0 8px var(--neon);
+  }
+  .tier-card.featured .tk { color: var(--neon); }
+  .tier-card .name {
+    font-family: 'Cormorant Garamond'; font-weight: 500;
+    font-size: 28px; line-height: 1.05;
+  }
+  .tier-card .name em { font-style: italic; color: var(--neon-soft); font-weight: 400; }
+  .tier-card .body { font-size: 13px; color: var(--ink-700); margin-top: 4px; }
+
+  /* nav/contact bar */
+  .nav-demo {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 24px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--leaf-700);
+    width: 100%;
+  }
+  .nav-demo .brand { font-size: 11px; }
+  .nav-demo nav {
+    display: flex; gap: 26px;
+    font-family: 'Jost'; font-size: 11px;
+    letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--ink-700);
+  }
+
+  /* ============ ICONS ============ */
+  .icon-grid {
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+  }
+  .icon-tile {
+    aspect-ratio: 1;
+    display: grid; place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--leaf-800);
+    color: var(--neon);
+    position: relative;
+  }
+  .icon-tile svg { width: 28px; height: 28px; stroke-width: 1.5; }
+  .icon-tile .lbl {
+    position: absolute; bottom: 10px;
+    font-family: 'Jost'; font-size: 9px;
+    letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--ink-500);
+  }
+  .icon-note {
+    margin-top: 24px;
+    font-size: 14px; color: var(--ink-700);
+    max-width: 720px;
+  }
+
+  /* ============ PHOTOGRAPHY ============ */
+  .photo-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 16px; }
+  .photo {
+    aspect-ratio: 4/3;
+    background: var(--leaf-700);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(124, 255, 149, 0.05) 0 16px, transparent 16px 32px);
+  }
+  .photo.lg { grid-row: span 2; aspect-ratio: 4 / 5; }
+  .photo .label {
+    position: absolute; left: 16px; top: 16px;
+    font-family: 'JetBrains Mono'; font-size: 11px;
+    color: var(--neon-soft);
+    background: rgba(4, 17, 10, 0.7);
+    padding: 6px 10px; border-radius: 999px;
+    border: 1px solid var(--line);
+  }
+  .photo .caption {
+    position: absolute; left: 16px; bottom: 16px; right: 16px;
+    font-family: 'Cormorant Garamond'; font-style: italic;
+    font-size: 16px; color: var(--paper-100);
+  }
+  .photo.real img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+  }
+
+  /* ============ SPACING ============ */
+  .space-row { display: flex; align-items: flex-end; gap: 16px; }
+  .space-block {
+    background: rgba(52,255,90,0.15);
+    border: 1px solid rgba(52,255,90,0.35);
+    border-radius: 2px;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding-bottom: 8px;
+    font-family: 'JetBrains Mono'; font-size: 10px;
+    color: var(--neon-soft);
+  }
+
+  /* ============ LAYOUT BLUEPRINT ============ */
+  .blueprint {
+    background: var(--leaf-800);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 24px;
+    display: grid; gap: 12px;
+  }
+  .bp-section {
+    border: 1px dashed var(--line-strong);
+    border-radius: 4px;
+    padding: 16px 20px;
+    color: var(--ink-700);
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(52,255,90,0.02);
+  }
+  .bp-section .num {
+    font-family: 'JetBrains Mono'; color: var(--neon);
+    font-size: 12px;
+  }
+  .bp-section .name {
+    font-family: 'Cormorant Garamond'; font-style: italic;
+    font-size: 22px; color: var(--paper-100);
+    margin: 0 22px;
+    flex: 1;
+  }
+  .bp-section .role {
+    font-family: 'Jost'; font-size: 10px;
+    letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--ink-500);
+  }
+  .bp-section.hero-bp { padding: 28px 20px; background: rgba(52,255,90,0.06); }
+
+  /* ============ DO/DONT ============ */
+  .principles { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .principle {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 28px;
+    background: var(--leaf-800);
+  }
+  .principle h4 {
+    font-family: 'Jost'; font-size: 11px;
+    letter-spacing: 0.32em; text-transform: uppercase;
+    margin: 0 0 18px;
+  }
+  .principle.do h4 { color: var(--neon); }
+  .principle.dont h4 { color: #ff8484; }
+  .principle ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .principle li {
+    padding-left: 28px;
+    position: relative;
+    font-size: 14px;
+    color: var(--ink-700);
+    line-height: 1.5;
+  }
+  .principle li::before {
+    content: "";
+    position: absolute; left: 0; top: 8px;
+    width: 14px; height: 1px;
+    background: currentColor;
+    opacity: 0.5;
+  }
+  .principle.do li::before { background: var(--neon); opacity: 0.9; }
+  .principle.dont li::before { background: #ff8484; opacity: 0.7; }
+
+  /* ============ footer ============ */
+  footer {
+    padding: 64px 0 80px;
+    text-align: center;
+    color: var(--ink-500);
+    font-family: 'Jost'; font-size: 11px;
+    letter-spacing: 0.32em; text-transform: uppercase;
+  }
+  footer .quote {
+    font-family: 'Cormorant Garamond'; font-style: italic;
+    font-size: 28px; color: var(--paper-100);
+    letter-spacing: normal; text-transform: none;
+    max-width: 640px; margin: 0 auto 24px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <span class="neon-dot"></span>
+        <span>Kora Events · Brand</span>
+      </div>
+      <nav class="topnav">
+        <a href="#essence">Esencia</a>
+        <a href="#logo">Logo</a>
+        <a href="#color">Color</a>
+        <a href="#type">Tipografía</a>
+        <a href="#components">Componentes</a>
+        <a href="#layout">Landing</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-eyebrow">
+        <span class="line"></span>
+        <span>Guía de marca · v 1.0 · Mayo 2026</span>
+      </div>
+      <h1>Sistema visual para <em>Kora Events</em>.<br/>Lineamientos para diseñar la landing.</h1>
+      <p class="hero-sub">
+        Un sistema simple, oscuro y luminoso. Verde neón como acento, papel cálido como texto, tipografía serif italiana para los momentos importantes y una sans neutra para todo lo demás. Pensado para que el sitio se sienta premium, claro y fácil de mantener.
+      </p>
+      <div class="hero-meta">
+        <div class="meta-item"><div class="lbl">Rubro</div><div class="val">Salón de eventos premium</div></div>
+        <div class="meta-item"><div class="lbl">Ubicación</div><div class="val">Río Segundo, Córdoba · AR</div></div>
+        <div class="meta-item"><div class="lbl">Tono</div><div class="val">Cálido, confiable, sofisticado</div></div>
+        <div class="meta-item"><div class="lbl">Output</div><div class="val">Landing + redes</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 01 ESSENCE ============ -->
+  <section class="s" id="essence">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="s-num"><span class="glyph"></span><span>01 · Esencia</span></div>
+        <div>
+          <h2 class="s-title">Qué <em>somos</em>, en una frase: el lugar donde se encienden los momentos.</h2>
+          <p class="s-desc">Tres pilares guían cada decisión de diseño y de copy. Si una sección de la landing no refuerza al menos uno de estos, sobra.</p>
+        </div>
+      </div>
+
+      <div class="essence-grid">
+        <div class="pillar">
+          <div class="pillar-num">i.</div>
+          <div class="pillar-name">Cálido</div>
+          <div class="pillar-body">El verde profundo y el papel cremoso bajan la temperatura visual. Sin azules fríos, sin grises corporativos. Un salón al que querés volver.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">ii.</div>
+          <div class="pillar-name">Adaptable</div>
+          <div class="pillar-body">El espacio cambia con cada evento. El diseño también: mismo sistema, distintas combinaciones. Componentes simples que se reordenan.</div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">iii.</div>
+          <div class="pillar-name">Iluminado</div>
+          <div class="pillar-body">El neón verde es el momento mágico, no el fondo constante. Aparece donde importa: CTAs, datos clave, detalles que merecen brillar.</div>
+        </div>
+      </div>
+
+      <div class="voice">
+        <div class="voice-col yes">
+          <h4><span class="check">✓</span> Tono que usamos</h4>
+          <ul>
+            <li>Donde cada encuentro se ilumina.</li>
+            <li>Tu evento, a tu manera.</li>
+            <li>Reservá tu fecha.</li>
+            <li>El espacio se adapta a vos.</li>
+          </ul>
+        </div>
+        <div class="voice-col no">
+          <h4><span class="cross">✗</span> Lo que evitamos</h4>
+          <ul>
+            <li>¡El mejor salón de la zona!</li>
+            <li>Vivila al máximo!!!</li>
+            <li>Eventos inolvidables para toda la vida.</li>
+            <li>Calidad, servicio y experiencia.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 02 LOGO ============ -->
+  <section class="s" id="logo">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="s-num"><span class="glyph"></span><span>02 · Logo</span></div>
+        <div>
+          <h2 class="s-title">El neón sobre el follaje es la <em>versión principal</em>.</h2>
+          <p class="s-desc">Es la foto, no un logo redibujado. Trasmite todo de una: color, materialidad, ambiente. Cuando no se puede usar fotografía, se reemplaza por la versión monolínea sobre crema.</p>
+        </div>
+      </div>
+
+      <div class="logo-grid">
+        <div class="logo-frame">
+          <img src="assets/kora-logo.png" alt="Kora Events neon principal" />
+        </div>
+        <div class="row" style="grid-template-rows: 1fr 1fr;">
+          <div class="logo-frame alt">
+            <div class="mono-mark">
+              <div class="k">Kora</div>
+              <div class="t">Events</div>
+            </div>
+          </div>
+          <div class="logo-rules">
+            <div class="card">
+              <div class="ttl">Clearspace</div>
+              <div class="body">Mínimo igual a la altura de la <span class="mono">K</span> en todos los lados.</div>
+            </div>
+            <div class="card">
+              <div class="ttl">Tamaño mín.</div>
+              <div class="body">Web: <span class="mono">120 px</span> de ancho. Impresión: <span class="mono">28 mm</span>.</div>
+            </div>
+            <div class="card">
+              <div class="ttl">Fondo</div>
+              <div class="body">Fotografía propia, verde profundo <span class="mono">#061308</span> o crema <span class="mono">#f4efe6</span>.</div>
+            </div>
+            <div class="card">
+              <div class="ttl">No</div>
+              <div class="body">No deformar, no recolorear, no agregar contornos ni sombras al neón.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 COLOR ============ -->
+  <section class="s" id="color">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="s-num"><span class="glyph"></span><span>03 · Color</span></div>
+        <div>
+          <h2 class="s-title">Un sistema oscuro de base, con <em>verde neón</em> como única chispa.</h2>
+          <p class="s-desc">Tres familias: verdes (fondos, jerarquías de tarjetas), neón (acentos y CTAs), papel (texto y superficies claras). No se introducen colores nuevos sin actualizar este documento.</p>
+        </div>
+      </div>
+
+      <div class="palette">
+        <div class="swatch-block" style="grid-template-columns: 1fr;">
+          <div class="swatch neon" style="min-height: 200px;">
+            <div>
+              <div class="name">Kora Neon · principal</div>
+            </div>
+            <div>
+              <div class="hex">#34FF5A</div>
+              <div class="hex" style="opacity:.6">oklch(88% 0.34 142)</div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="swatch neon-soft"><div class="name">Neon Soft</div><div class="hex">#7CFF95</div></div>
+            <div class="swatch neon-deep"><div class="name">Neon Deep</div><div class="hex">#18B73A</div></div>
+          </div>
+        </div>
+
+        <div class="swatch-block" style="grid-template-columns: 1fr;">
+          <div class="swatch leaf-900"><div class="name">Leaf 900 · base</div><div class="hex">#04110A</div></div>
+          <div class="swatch leaf-800"><div class="name">Leaf 800</div><div class="hex">#061A0C</div></div>
+          <div class="swatch leaf-700"><div class="name">Leaf 700</div><div class="hex">#0A1E10</div></div>
+          <div class="swatch leaf-600"><div class="name">Leaf 600</div><div class="hex">#0F2C18</div></div>
+          <div class="swatch leaf-500"><div class="name">Leaf 500</div><div class="hex">#163D23</div></div>
+          <div class="swatch leaf-400"><div class="name">Leaf 400</div><div class="hex">#2D6A3A</div></div>
+        </div>
+
+        <div class="swatch-block" style="grid-template-columns: 1fr;">
+          <div class="swatch paper-50"><div class="name">Paper 50</div><div class="hex">#F8F5EE</div></div>
+          <div class="swatch paper-100"><div class="name">Paper 100 · texto</div><div class="hex">#F4EFE6</div></div>
+          <div class="swatch paper-200"><div class="name">Paper 200</div><div class="hex">#E6DDC8</div></div>
+          <div class="swatch paper-300"><div class="name">Paper 300 · dim</div><div class="hex">#CDBFA6</div></div>
+        </div>
+      </div>
+
+      <div class="color-meta">
+        <div class="card">
+          <div class="ttl">Proporción objetivo</div>
+          <div class="ratio">70<span style="opacity:.5">·</span>25<span style="opacity:.5">·</span>5</div>
+          <div class="body">70 % verdes oscuros · 25 % papel/blanco · 5 % neón. El neón nunca es protagonista de fondo.</div>
+        </div>
+        <div class="card">
+          <div class="ttl">Contraste mínimo</div>
+          <div class="ratio">4.5<span style="opacity:.5">:</span>1</div>
+          <div class="body">Texto sobre fondo cumple WCAG AA. El neón solo sobre fondos Leaf 700 o más oscuros.</div>
+        </div>
+        <div class="card">
+          <div class="ttl">Modo claro (opcional)</div>
+          <div class="ratio">Paper</div>
+          <div class="body">Fondo <span class="mono">#F4EFE6</span>, texto <span class="mono">#04110A</span>, neón solo en CTAs o detalles puntuales.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 TYPE ============ -->
+  <section class="s" id="type">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="s-num"><span class="glyph"></span><span>04 · Tipografía</span></div>
+        <div>
+          <h2 class="s-title">Tres familias, cada una con un <em>trabajo claro</em>.</h2>
+          <p class="s-desc">Cormorant para los titulares y momentos emocionales. Jost para etiquetas técnicas y navegación. Outfit para todo lo que el visitante tiene que leer largo.</p>
+        </div>
+      </div>
+
+      <div class="type-stack">
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="label">Display · Headlines</div>
+            <div class="family">Cormorant Garamond</div>
+            <div class="specs">500 / 400 italic · 48–120 px · tracking -0.5%</div>
+          </div>
+          <div class="type-sample serif">Donde cada encuentro se <em>ilumina</em>.</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="label">UI · Etiquetas · Nav</div>
+            <div class="family">Jost</div>
+            <div class="specs">500 · uppercase · 10–14 px · tracking 0.24–0.42em</div>
+          </div>
+          <div class="type-sample jost">Salón de Eventos Premium · Río Segundo</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <div class="label">Body · Párrafos</div>
+            <div class="family">Outfit</div>
+            <div class="specs">300 / 400 / 500 · 14–18 px · line-height 1.55</div>
+          </div>
+          <div class="type-sample outfit">En Kora diseñamos cada evento a tu medida. El salón se adapta a cumpleaños, reuniones, clases y encuentros corporativos. Tres niveles de experiencia para que elijas el ritmo de tu noche.</div>
+        </div>
+      </div>
+
+      <div class="type-scale">
+        <div class="scale"><div class="step">display</div><div class="px">96 / 1.0</div><div class="demo" style="font-size:48px">Aa</div></div>
+        <div class="scale"><div class="step">h1</div><div class="px">64 / 1.05</div><div class="demo" style="font-size:38px">Aa</div></div>
+        <div class="scale"><div class="step">h2</div><div class="px">48 / 1.05</div><div class="demo" style="font-size:32px">Aa</div></div>
+        <div class="scale"><div class="step">h3</div><div class="px">28 / 1.15</div><div class="demo" style="font-size:24px">Aa</div></div>
+        <div class="scale"><div class="step">body lg</div><div class="px">18 / 1.55</div><div class="demo" style="font-size:20px; font-family:'Outfit'; font-weight:300">Aa</div></div>
+        <div class="scale"><div class="step">body</div><div class="px">15 / 1.55</div><div class="demo" style="font-size:17px; font-family:'Outfit'; font-weight:300">Aa</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 COMPONENTS ============ -->
+  <section class="s" id="components">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="s-num"><span class="glyph"></span><span>05 · Componentes</span></div>
+        <div>
+          <h2 class="s-title">Piezas mínimas para armar la landing <em>completa</em>.</h2>
+          <p class="s-desc">Bordes 4 px, radios 999 px para pills, padding interno 24/28/36. Hover sutil — el neón se intensifica, nunca se desplaza.</p>
+        </div>
+      </div>
+
+      <div class="comp-grid">
+        <div class="comp">
+          <div class="ttl"><span class="num">01</span> Botones · CTAs</div>
+          <div class="comp-row">
+            <button class="btn primary">Reservar fecha <svg class="arrow" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 5h12M9 1l4 4-4 4"/></svg></button>
+            <button class="btn ghost">Conocer el salón</button>
+            <a class="btn link" href="#">Ver experiencias →</a>
+          </div>
+          <div class="mono" style="color: var(--ink-500)">primary · ghost · link &nbsp;|&nbsp; alto 44 px · radius 999</div>
+        </div>
+
+        <div class="comp">
+          <div class="ttl"><span class="num">02</span> Etiquetas · Chips</div>
+          <div class="comp-row">
+            <span class="tag">Cumpleaños</span>
+            <span class="tag">Reuniones</span>
+            <span class="tag">Clases &amp; Talleres</span>
+            <span class="tag">Corporativos</span>
+            <span class="tag neon">Reservas 2026</span>
+          </div>
+          <div class="mono" style="color: var(--ink-500)">Outfit 400 · 12 px · padding 7×13</div>
+        </div>
+
+        <div class="comp" style="grid-column: span 2;">
+          <div class="ttl"><span class="num">03</span> Experiencias · Tarjetas de precio</div>
+          <div class="tier-stack">
+            <div class="tier-card">
+              <div class="tk"><span class="dot" style="background: transparent; border: 1.5px solid var(--neon-soft); box-shadow: none;"></span> Básica</div>
+              <div class="name">Lo <em>esencial</em></div>
+              <div class="body">Salón, mobiliario base, iluminación general, sonorización ambiente, 4 horas.</div>
+            </div>
+            <div class="tier-card">
+              <div class="tk"><span class="dot" style="background: var(--neon-soft); box-shadow: 0 0 8px rgba(124,255,149,0.5);"></span> Regular</div>
+              <div class="name">El <em>equilibrio</em></div>
+              <div class="body">Todo lo básico + ambientación temática, barra opcional, 6 horas y soporte en montaje.</div>
+            </div>
+            <div class="tier-card featured">
+              <div class="tk"><span class="dot"></span> Premium</div>
+              <div class="name">La <em>experiencia</em></div>
+              <div class="body">Producción integral, ambientación a medida, catering, DJ y atención dedicada de la noche.</div>
+            </div>
+          </div>
+          <div class="mono" style="color: var(--ink-500)">3 niveles · destacar solo uno · neón únicamente en el featured</div>
+        </div>
+
+        <div class="comp">
+          <div class="ttl"><span class="num">04</span> Inputs · Formulario</div>
+          <div class="comp-row" style="flex-direction: column; align-items: stretch; gap: 12px;">
+            <input class="input-field" type="text" placeholder="Tu nombre" />
+            <div class="input-row">
+              <input class="input-field" type="email" placeholder="Email o WhatsApp" />
+              <button class="btn primary">Reservar</button>
+            </div>
+          </div>
+          <div class="mono" style="color: var(--ink-500)">border-color neón al focus · sin labels arriba, usar placeholders</div>
+        </div>
+
+        <div class="comp">
+          <div class="ttl"><span class="num">05</span> Barra de navegación</div>
+          <div class="nav-demo">
+            <div class="brand"><span class="neon-dot"></span><span>Kora Events</span></div>
+            <nav>
+              <span>Salón</span><span>Experiencias</span><span>Galería</span><span>Reservar</span>
+            </nav>
+          </div>
+          <div class="mono" style="color: var(--ink-500)">sticky · backdrop-blur 14 px · alto 72 px</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06 ICONS ============ -->
+  <section class="s">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="s-num"><span class="glyph"></span><span>06 · Iconografía</span></div>
+        <div>
+          <h2 class="s-title">Línea fina, esquinas suaves, <em>nunca rellenos</em>.</h2>
+          <p class="s-desc">Stroke 1.5 px, tamaño base 16/24/28. Color neón sobre fondo oscuro o papel sobre crema. Una sola familia: lineal y redonda.</p>
+        </div>
+      </div>
+
+      <div class="icon-grid">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-7-7.5-7-13a7 7 0 1 1 14 0c0 5.5-7 13-7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A14 14 0 0 1 4 7a2 2 0 0 1 1-3z"/></svg></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v18M18 3v18M6 12h12"/><circle cx="6" cy="7" r="1"/><circle cx="18" cy="17" r="1"/></svg></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-8h6v8"/></svg></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 14 8h6l-5 4 2 7-7-5-7 5 2-7-5-4h6z"/></svg></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3 3 0 1 1 6 0c0 2-3 3-3 6"/><circle cx="12" cy="20" r="0.5"/></svg></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-11 11"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></div>
+      </div>
+      <p class="icon-note">Cuando un icono va dentro de un círculo, el círculo es de 36 px con borde <span class="mono">rgba(52,255,90,0.35)</span> y fondo <span class="mono">rgba(52,255,90,0.06)</span>, con un brillo interior leve. Nunca usar emojis en interfaz.</p>
+    </div>
+  </section>
+
+  <!-- ============ 07 PHOTO ============ -->
+  <section class="s">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="s-num"><span class="glyph"></span><span>07 · Fotografía</span></div>
+        <div>
+          <h2 class="s-title">Tres claves: <em>verde, luz cálida, gente real</em>.</h2>
+          <p class="s-desc">Cada foto debería tener al menos dos de estos tres. Sin filtros HDR, sin stock genérico, sin colores fríos. Mejor poca luz que luz blanca.</p>
+        </div>
+      </div>
+
+      <div class="photo-grid">
+        <div class="photo lg real">
+          <img src="assets/kora-logo.png" alt="referencia salón" />
+          <div class="label">REF · pared neón</div>
+          <div class="caption">El detalle de marca, fotografiado tal cual es.</div>
+        </div>
+        <div class="photo">
+          <div class="label">SALÓN VACÍO</div>
+          <div class="caption">Composición simétrica, luces cálidas encendidas.</div>
+        </div>
+        <div class="photo">
+          <div class="label">DETALLE MESA</div>
+          <div class="caption">Vajilla, vela, follaje. Macro y cálido.</div>
+        </div>
+        <div class="photo">
+          <div class="label">GENTE</div>
+          <div class="caption">Risas reales, no posadas. Plano medio.</div>
+        </div>
+        <div class="photo">
+          <div class="label">BARRA</div>
+          <div class="caption">Trago en mano, luz baja, fondo verde.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 08 SPACING ============ -->
+  <section class="s">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="s-num"><span class="glyph"></span><span>08 · Espaciado · Grilla</span></div>
+        <div>
+          <h2 class="s-title">Escala de <em>8 px</em>, contenedor de 1200, secciones de 110.</h2>
+          <p class="s-desc">Todo múltiplo de 8. Las secciones de la landing respiran: padding vertical 110 px en desktop, 64 px en mobile. Bordes y separadores siempre 1 px, color <span class="mono">rgba(244,239,230,0.12)</span>.</p>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 32px;">
+        <div class="space-row">
+          <div class="space-block" style="width: 8px; height: 8px;"></div>
+          <div class="space-block" style="width: 16px; height: 16px;">2</div>
+          <div class="space-block" style="width: 24px; height: 24px;">3</div>
+          <div class="space-block" style="width: 32px; height: 32px;">4</div>
+          <div class="space-block" style="width: 48px; height: 48px;">6</div>
+          <div class="space-block" style="width: 64px; height: 64px;">8</div>
+          <div class="space-block" style="width: 96px; height: 96px;">12</div>
+          <div class="space-block" style="width: 128px; height: 128px;">16</div>
+        </div>
+        <div class="mono" style="color: var(--ink-500); margin-top: 16px;">8 · 16 · 24 · 32 · 48 · 64 · 96 · 128 px &nbsp;|&nbsp; contenedor max 1200 px · gutter 64 px desktop, 24 px mobile</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 09 LAYOUT ============ -->
+  <section class="s" id="layout">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="s-num"><span class="glyph"></span><span>09 · Anatomía de la landing</span></div>
+        <div>
+          <h2 class="s-title">Orden recomendado <em>de la página</em>.</h2>
+          <p class="s-desc">Una sola página, scroll vertical. Cada bloque ocupa un viewport o más; el visitante decide cuánto profundizar. CTA siempre flotando arriba a la derecha y repetido al final.</p>
+        </div>
+      </div>
+
+      <div class="blueprint">
+        <div class="bp-section hero-bp">
+          <div class="num">01</div>
+          <div class="name">Hero — Donde cada encuentro se ilumina.</div>
+          <div class="role">Headline · CTA primario · foto del neón</div>
+        </div>
+        <div class="bp-section">
+          <div class="num">02</div>
+          <div class="name">El salón en datos — capacidad, m², ambientes.</div>
+          <div class="role">3–4 números grandes · serif italic</div>
+        </div>
+        <div class="bp-section">
+          <div class="num">03</div>
+          <div class="name">Para qué eventos — chips + breve descripción.</div>
+          <div class="role">Cumpleaños · Reuniones · Clases · Corporativos</div>
+        </div>
+        <div class="bp-section">
+          <div class="num">04</div>
+          <div class="name">Galería — pared neón, salón, gente, detalles.</div>
+          <div class="role">Grid asimétrico 4×3 · sin captions invasivas</div>
+        </div>
+        <div class="bp-section">
+          <div class="num">05</div>
+          <div class="name">Experiencias — Básica · Regular · Premium.</div>
+          <div class="role">3 tarjetas · destacar Premium con borde neón</div>
+        </div>
+        <div class="bp-section">
+          <div class="num">06</div>
+          <div class="name">Cómo reservar — pasos simples + WhatsApp directo.</div>
+          <div class="role">3 pasos numerados · botón a WhatsApp</div>
+        </div>
+        <div class="bp-section">
+          <div class="num">07</div>
+          <div class="name">Testimonios — citas en cursiva, sin caras forzadas.</div>
+          <div class="role">2–3 quotes · serif italic 28 px</div>
+        </div>
+        <div class="bp-section">
+          <div class="num">08</div>
+          <div class="name">Ubicación &amp; contacto — mapa + datos completos.</div>
+          <div class="role">Dirección · Teléfono · Email · Horario</div>
+        </div>
+        <div class="bp-section">
+          <div class="num">09</div>
+          <div class="name">CTA final — repetir reserva con copy corto.</div>
+          <div class="role">Fondo neón sutil · botón paper</div>
+        </div>
+        <div class="bp-section">
+          <div class="num">10</div>
+          <div class="name">Footer — créditos, redes, copyright.</div>
+          <div class="role">Minimal · una línea</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10 DO/DONT ============ -->
+  <section class="s">
+    <div class="wrap">
+      <div class="s-head">
+        <div class="s-num"><span class="glyph"></span><span>10 · Principios</span></div>
+        <div>
+          <h2 class="s-title">Decisiones rápidas para mantener <em>la coherencia</em>.</h2>
+          <p class="s-desc">Si dudás entre dos caminos, ganen los principios. Antes de inventar algo nuevo, revisá esta lista.</p>
+        </div>
+      </div>
+
+      <div class="principles">
+        <div class="principle do">
+          <h4>Sí — siempre</h4>
+          <ul>
+            <li>Más espacio negativo del que parece necesario.</li>
+            <li>Una sola idea por sección, dicha de manera corta.</li>
+            <li>El neón aparece como acento, no como fondo.</li>
+            <li>Italic serif para el verbo principal del título.</li>
+            <li>Foto real del salón antes que ilustración.</li>
+            <li>Datos de contacto visibles en todo el scroll.</li>
+          </ul>
+        </div>
+        <div class="principle dont">
+          <h4>No — nunca</h4>
+          <ul>
+            <li>Gradientes coloridos o sombras de neón saturadas.</li>
+            <li>Emojis, stickers ni iconos rellenos.</li>
+            <li>Más de tres fuentes activas en una pantalla.</li>
+            <li>Texto en mayúsculas largo (más de 5 palabras).</li>
+            <li>Imágenes de stock genéricas de eventos.</li>
+            <li>Inventar colores nuevos sin actualizar la guía.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="wrap">
+      <div class="quote">“El verde profundo, el papel cálido y un solo destello de neón. Ese es Kora.”</div>
+      <div>Kora Events · Brand v 1.0 · Río Segundo, Córdoba</div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+/* ===================================================================
+   Kora Events — Design Tokens
+   ===================================================================
+   Variables base del sistema visual. Importar PRIMERO,
+   antes de cualquier otra hoja del sistema.
+   =================================================================== */
+
+:root {
+  /* ---------- COLOR · Neón (acento, CTAs) ---------- */
+  --kora-neon:        #34ff5a;
+  --kora-neon-soft:   #7cff95;
+  --kora-neon-deep:   #18b73a;
+
+  /* ---------- COLOR · Verdes (fondos, jerarquía) ---------- */
+  --kora-leaf-900:    #04110a;  /* base, body bg */
+  --kora-leaf-800:    #061a0c;
+  --kora-leaf-700:    #0a1e10;  /* card bg */
+  --kora-leaf-600:    #0f2c18;
+  --kora-leaf-500:    #163d23;
+  --kora-leaf-400:    #2d6a3a;
+
+  /* ---------- COLOR · Papel (texto, superficies claras) ---------- */
+  --kora-paper-50:    #f8f5ee;
+  --kora-paper-100:   #f4efe6;  /* texto principal */
+  --kora-paper-200:   #e6ddc8;
+  --kora-paper-300:   #cdbfa6;
+  --kora-paper-400:   #9b8f78;
+
+  /* ---------- COLOR · Tinta (alfas sobre fondo oscuro) ---------- */
+  --kora-ink-900:     rgba(244, 239, 230, 1.00);
+  --kora-ink-700:     rgba(244, 239, 230, 0.78);
+  --kora-ink-500:     rgba(244, 239, 230, 0.58);
+  --kora-ink-300:     rgba(244, 239, 230, 0.32);
+
+  /* ---------- COLOR · Líneas y bordes ---------- */
+  --kora-line:        rgba(244, 239, 230, 0.12);
+  --kora-line-strong: rgba(244, 239, 230, 0.22);
+
+  /* ---------- COLOR · Estado ---------- */
+  --kora-danger:      #ff7a7a;
+  --kora-success:     var(--kora-neon);
+
+  /* ---------- COLOR · Aliases semánticos ---------- */
+  --kora-bg:          var(--kora-leaf-900);
+  --kora-bg-elevated: var(--kora-leaf-800);
+  --kora-surface:     var(--kora-leaf-700);
+  --kora-text:        var(--kora-paper-100);
+  --kora-text-dim:    var(--kora-ink-700);
+  --kora-text-muted:  var(--kora-ink-500);
+  --kora-accent:      var(--kora-neon);
+  --kora-accent-soft: var(--kora-neon-soft);
+
+  /* ---------- TYPOGRAFÍA · Familias ---------- */
+  --kora-font-display: 'Cormorant Garamond', Georgia, serif;
+  --kora-font-ui:      'Jost', system-ui, sans-serif;
+  --kora-font-body:    'Outfit', system-ui, sans-serif;
+  --kora-font-mono:    'JetBrains Mono', ui-monospace, monospace;
+
+  /* ---------- TYPOGRAFÍA · Escala (px) ---------- */
+  --kora-text-xs:   11px;
+  --kora-text-sm:   13px;
+  --kora-text-base: 15px;
+  --kora-text-md:   17px;
+  --kora-text-lg:   20px;
+  --kora-text-xl:   28px;
+  --kora-text-2xl:  36px;
+  --kora-text-3xl:  48px;
+  --kora-text-4xl:  64px;
+  --kora-text-5xl:  96px;
+
+  /* ---------- TYPOGRAFÍA · Tracking ---------- */
+  --kora-track-tight:  -0.012em;
+  --kora-track-snug:   -0.005em;
+  --kora-track-normal: 0;
+  --kora-track-wide:   0.04em;
+  --kora-track-ui:     0.24em;
+  --kora-track-label:  0.32em;
+  --kora-track-eyebrow:0.42em;
+
+  /* ---------- TYPOGRAFÍA · Line-height ---------- */
+  --kora-lh-tight:  1.02;
+  --kora-lh-snug:   1.15;
+  --kora-lh-normal: 1.35;
+  --kora-lh-body:   1.55;
+
+  /* ---------- SPACING · Escala 8px ---------- */
+  --kora-space-1:   4px;
+  --kora-space-2:   8px;
+  --kora-space-3:   12px;
+  --kora-space-4:   16px;
+  --kora-space-5:   24px;
+  --kora-space-6:   32px;
+  --kora-space-7:   48px;
+  --kora-space-8:   64px;
+  --kora-space-9:   96px;
+  --kora-space-10:  128px;
+
+  /* ---------- LAYOUT ---------- */
+  --kora-container:        1200px;
+  --kora-container-gutter: 32px;
+  --kora-section-py:       110px;
+  --kora-section-py-sm:    64px;
+
+  /* ---------- RADIUS ---------- */
+  --kora-radius-xs:  2px;
+  --kora-radius-sm:  4px;
+  --kora-radius-md:  8px;
+  --kora-radius-lg:  16px;
+  --kora-radius-pill: 999px;
+
+  /* ---------- ELEVATION ---------- */
+  --kora-shadow-sm:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 4px 12px -4px rgba(0, 0, 0, 0.5);
+  --kora-shadow-md:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 18px 40px -16px rgba(0, 0, 0, 0.6);
+  --kora-shadow-lg:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 30px 80px -30px rgba(0, 0, 0, 0.7);
+
+  --kora-glow-sm:   0 0 12px rgba(52, 255, 90, 0.35);
+  --kora-glow-md:   0 0 24px rgba(52, 255, 90, 0.35);
+  --kora-glow-lg:   0 0 48px rgba(52, 255, 90, 0.3);
+
+  /* ---------- MOTION ---------- */
+  --kora-ease:           cubic-bezier(0.2, 0.7, 0.2, 1);
+  --kora-duration-fast:  150ms;
+  --kora-duration-base:  220ms;
+  --kora-duration-slow:  420ms;
+
+  /* ---------- Z-INDEX ---------- */
+  --kora-z-base:    1;
+  --kora-z-sticky:  50;
+  --kora-z-overlay: 80;
+  --kora-z-modal:   100;
+}
+
+/* Modo claro (opcional) — usar añadiendo .kora-light al contenedor
+   o data-theme="light" en <html>. La paleta se invierte. */
+.kora-light,
+[data-theme="light"] {
+  --kora-bg:          var(--kora-paper-100);
+  --kora-bg-elevated: var(--kora-paper-50);
+  --kora-surface:     #ffffff;
+  --kora-text:        var(--kora-leaf-900);
+  --kora-text-dim:    rgba(4, 17, 10, 0.7);
+  --kora-text-muted:  rgba(4, 17, 10, 0.5);
+  --kora-line:        rgba(4, 17, 10, 0.10);
+  --kora-line-strong: rgba(4, 17, 10, 0.20);
+}

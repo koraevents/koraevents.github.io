@@ -1,0 +1,126 @@
+/* ===================================================================
+   Kora Events — Base
+   ===================================================================
+   Reset suave + estilos por defecto para html/body, texto y enlaces.
+   Importar TERCERO.
+   =================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--kora-bg);
+  color: var(--kora-text);
+  font-family: var(--kora-font-body);
+  font-weight: 300;
+  font-size: var(--kora-text-base);
+  line-height: var(--kora-lh-body);
+  min-height: 100vh;
+}
+
+/* Selección */
+::selection {
+  background: var(--kora-neon);
+  color: var(--kora-leaf-900);
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--kora-font-display);
+  font-weight: 500;
+  color: var(--kora-text);
+  margin: 0;
+  letter-spacing: var(--kora-track-snug);
+  line-height: var(--kora-lh-tight);
+  text-wrap: balance;
+}
+h1 { font-size: var(--kora-text-4xl); }
+h2 { font-size: var(--kora-text-3xl); }
+h3 { font-size: var(--kora-text-2xl); }
+h4 { font-size: var(--kora-text-xl); line-height: var(--kora-lh-snug); }
+
+/* Cursiva serif: el "verbo principal" del título */
+.kora-italic,
+em.kora-accent,
+h1 em, h2 em, h3 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--kora-accent-soft);
+  text-shadow: 0 0 22px rgba(52, 255, 90, 0.25);
+}
+
+/* Párrafos */
+p {
+  margin: 0;
+  color: var(--kora-text-dim);
+  text-wrap: pretty;
+  max-width: 65ch;
+}
+p.lead { font-size: var(--kora-text-md); }
+p strong { color: var(--kora-text); font-weight: 500; }
+
+/* Enlaces */
+a {
+  color: var(--kora-accent-soft);
+  text-decoration: none;
+  transition: color var(--kora-duration-fast) var(--kora-ease);
+}
+a:hover { color: var(--kora-accent); }
+
+/* Eyebrow (etiquetas de sección sobre el título) */
+.kora-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kora-space-3);
+  font-family: var(--kora-font-ui);
+  font-weight: 500;
+  font-size: var(--kora-text-xs);
+  letter-spacing: var(--kora-track-eyebrow);
+  text-transform: uppercase;
+  color: var(--kora-accent);
+}
+.kora-eyebrow::before {
+  content: "";
+  width: 48px; height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+/* Etiquetas pequeñas (campos, métricas) */
+.kora-label {
+  font-family: var(--kora-font-ui);
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: var(--kora-track-label);
+  text-transform: uppercase;
+  color: var(--kora-text-muted);
+}
+
+/* Mono */
+.kora-mono {
+  font-family: var(--kora-font-mono);
+  font-size: var(--kora-text-sm);
+}
+
+/* Imágenes */
+img, svg { display: block; max-width: 100%; }
+
+/* Container */
+.kora-container {
+  width: min(var(--kora-container), 100% - calc(var(--kora-container-gutter) * 2));
+  margin-inline: auto;
+}
+
+/* Section frame con padding vertical estándar */
+.kora-section {
+  padding-block: var(--kora-section-py);
+  border-bottom: 1px solid var(--kora-line);
+  position: relative;
+}
+@media (max-width: 768px) {
+  .kora-section { padding-block: var(--kora-section-py-sm); }
+}

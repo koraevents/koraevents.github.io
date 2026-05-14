@@ -1,0 +1,308 @@
+/* ===================================================================
+   Kora Events — Components
+   ===================================================================
+   Componentes reutilizables: botones, tags, inputs, cards, tier cards,
+   navigation, footer. Importar CUARTO, después de tokens / fonts / base.
+
+   Naming: todos los componentes prefijean con `.kora-` para evitar
+   colisiones. Estados con sufijos: --primary, --ghost, --featured, etc.
+   =================================================================== */
+
+/* ---------- Botones ---------- */
+.kora-btn {
+  font-family: var(--kora-font-ui);
+  font-weight: 500;
+  font-size: var(--kora-text-xs);
+  letter-spacing: var(--kora-track-ui);
+  text-transform: uppercase;
+  padding: 14px 24px;
+  border-radius: var(--kora-radius-pill);
+  cursor: pointer;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all var(--kora-duration-base) var(--kora-ease);
+  text-decoration: none;
+  user-select: none;
+}
+
+.kora-btn--primary {
+  background: var(--kora-neon);
+  color: var(--kora-leaf-900);
+  box-shadow: 0 0 24px rgba(52, 255, 90, 0.25);
+}
+.kora-btn--primary:hover {
+  background: var(--kora-neon-soft);
+  box-shadow: 0 0 32px rgba(52, 255, 90, 0.5);
+}
+
+.kora-btn--ghost {
+  background: transparent;
+  color: var(--kora-paper-100);
+  border-color: var(--kora-line-strong);
+}
+.kora-btn--ghost:hover {
+  border-color: var(--kora-neon);
+  color: var(--kora-neon-soft);
+}
+
+.kora-btn--link {
+  background: transparent;
+  color: var(--kora-accent-soft);
+  padding: 8px 0;
+  letter-spacing: 0.2em;
+  border-bottom: 1px solid var(--kora-accent-soft);
+  border-radius: 0;
+}
+.kora-btn--link:hover { color: var(--kora-accent); border-color: var(--kora-accent); }
+
+.kora-btn .kora-arrow { width: 14px; height: 10px; }
+
+/* ---------- Tags · Chips ---------- */
+.kora-tag {
+  font-family: var(--kora-font-body);
+  font-weight: 400;
+  font-size: 12px;
+  letter-spacing: var(--kora-track-wide);
+  padding: 7px 13px;
+  border-radius: var(--kora-radius-pill);
+  background: rgba(244, 239, 230, 0.04);
+  border: 1px solid var(--kora-line);
+  color: var(--kora-paper-100);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.kora-tag--accent {
+  background: rgba(52, 255, 90, 0.08);
+  color: var(--kora-neon-soft);
+  border-color: rgba(52, 255, 90, 0.3);
+}
+.kora-tag .kora-tag-pip {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--kora-neon);
+  box-shadow: 0 0 8px var(--kora-neon);
+}
+
+/* ---------- Inputs ---------- */
+.kora-input {
+  background: transparent;
+  border: 1px solid var(--kora-line-strong);
+  color: var(--kora-paper-100);
+  font-family: var(--kora-font-body);
+  font-size: 14px;
+  padding: 14px 18px;
+  border-radius: var(--kora-radius-sm);
+  width: 100%;
+  outline: none;
+  transition: border-color var(--kora-duration-fast) var(--kora-ease);
+}
+.kora-input::placeholder { color: var(--kora-text-muted); }
+.kora-input:focus { border-color: var(--kora-neon); }
+
+/* ---------- Card ---------- */
+.kora-card {
+  background: linear-gradient(180deg, var(--kora-leaf-700) 0%, var(--kora-leaf-800) 100%);
+  border: 1px solid var(--kora-line);
+  border-radius: var(--kora-radius-sm);
+  padding: 28px;
+}
+
+/* ---------- Tier Card (experiencias) ---------- */
+.kora-tier {
+  border: 1px solid var(--kora-line);
+  border-radius: var(--kora-radius-sm);
+  padding: 28px;
+  background: var(--kora-leaf-700);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+.kora-tier--featured {
+  border-color: rgba(52, 255, 90, 0.4);
+  box-shadow: inset 0 0 24px rgba(52, 255, 90, 0.05);
+}
+.kora-tier-label {
+  font-family: var(--kora-font-ui);
+  font-size: 10px;
+  letter-spacing: var(--kora-track-label);
+  text-transform: uppercase;
+  color: var(--kora-text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.kora-tier--featured .kora-tier-label { color: var(--kora-neon); }
+.kora-tier-label .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--kora-neon); box-shadow: 0 0 8px var(--kora-neon);
+}
+.kora-tier-name {
+  font-family: var(--kora-font-display);
+  font-weight: 500;
+  font-size: var(--kora-text-xl);
+  line-height: 1.05;
+}
+.kora-tier-name em {
+  font-style: italic;
+  color: var(--kora-neon-soft);
+  font-weight: 400;
+}
+
+/* ---------- Field con icono (datos de contacto) ---------- */
+.kora-field {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.kora-field-icon {
+  width: 36px; height: 36px;
+  flex: 0 0 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(52, 255, 90, 0.35);
+  background: rgba(52, 255, 90, 0.06);
+  display: grid; place-items: center;
+  color: var(--kora-neon);
+  box-shadow: inset 0 0 12px rgba(52, 255, 90, 0.12);
+}
+.kora-field-icon svg { width: 16px; height: 16px; stroke-width: 1.8; }
+.kora-field-label {
+  font-family: var(--kora-font-ui);
+  font-size: 10px;
+  letter-spacing: var(--kora-track-label);
+  text-transform: uppercase;
+  color: var(--kora-text-muted);
+  margin-bottom: 4px;
+}
+.kora-field-value {
+  font-family: var(--kora-font-body);
+  font-weight: 400;
+  font-size: var(--kora-text-base);
+  line-height: 1.35;
+  color: var(--kora-paper-100);
+}
+.kora-field-value .sub {
+  display: block;
+  font-size: var(--kora-text-sm);
+  color: rgba(244, 239, 230, 0.62);
+  margin-top: 2px;
+}
+
+/* ---------- Pill (notificación / estado) ---------- */
+.kora-pill {
+  border: 1px solid var(--kora-line-strong);
+  color: var(--kora-paper-100);
+  padding: 7px 14px;
+  border-radius: var(--kora-radius-pill);
+  font-family: var(--kora-font-ui);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.kora-pill-pip {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--kora-neon); box-shadow: 0 0 8px var(--kora-neon);
+}
+
+/* ---------- Navigation (sticky) ---------- */
+.kora-nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--kora-z-sticky);
+  background: rgba(4, 17, 10, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--kora-line);
+}
+.kora-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+}
+.kora-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--kora-font-ui);
+  font-weight: 500;
+  letter-spacing: var(--kora-track-label);
+  text-transform: uppercase;
+  font-size: var(--kora-text-xs);
+  color: var(--kora-paper-100);
+}
+.kora-brand-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--kora-neon);
+  box-shadow: 0 0 10px var(--kora-neon), 0 0 22px var(--kora-neon-soft);
+}
+.kora-nav-links {
+  display: flex; gap: 28px;
+  font-family: var(--kora-font-ui);
+  font-size: 11px;
+  letter-spacing: var(--kora-track-ui);
+  text-transform: uppercase;
+  color: var(--kora-text-dim);
+}
+
+/* ---------- Hero section ---------- */
+.kora-hero {
+  position: relative;
+  padding: 120px 0 110px;
+  overflow: hidden;
+}
+.kora-hero::before {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(60% 80% at 80% 30%, rgba(52, 255, 90, 0.10) 0%, transparent 60%),
+    radial-gradient(40% 60% at 10% 90%, rgba(45, 106, 58, 0.30) 0%, transparent 60%);
+  pointer-events: none;
+}
+.kora-hero > * { position: relative; }
+
+/* ---------- Section title pair ---------- */
+.kora-section-head {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 64px;
+  align-items: start;
+  margin-bottom: 72px;
+}
+@media (max-width: 768px) {
+  .kora-section-head { grid-template-columns: 1fr; gap: 24px; }
+}
+.kora-section-num {
+  font-family: var(--kora-font-ui);
+  font-size: var(--kora-text-xs);
+  letter-spacing: var(--kora-track-label);
+  text-transform: uppercase;
+  color: var(--kora-neon);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+.kora-section-num::before {
+  content: "";
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--kora-neon);
+  box-shadow: 0 0 10px var(--kora-neon);
+}
+
+/* ---------- Footer ---------- */
+.kora-footer {
+  padding: 64px 0 80px;
+  text-align: center;
+  color: var(--kora-text-muted);
+  font-family: var(--kora-font-ui);
+  font-size: var(--kora-text-xs);
+  letter-spacing: var(--kora-track-label);
+  text-transform: uppercase;
+  border-top: 1px solid var(--kora-line);
+}

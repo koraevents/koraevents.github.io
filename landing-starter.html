@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kora Events — Salón de eventos premium · Río Segundo</title>
+  <meta name="description" content="Kora Events. Salón para cumpleaños, reuniones, clases y eventos corporativos en Río Segundo, Córdoba. Tres experiencias: Básica, Regular y Premium." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Design system -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+
+  <style>
+    /* ============ Starter overrides (extender, no editar el DS) ============ */
+    /* Hero específico */
+    .hero-stage {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      padding-block: 140px 110px;
+    }
+    @media (max-width: 900px) { .hero-stage { grid-template-columns: 1fr; gap: 32px; padding-block: 100px 64px; } }
+    .hero-photo {
+      aspect-ratio: 4 / 5;
+      border-radius: var(--kora-radius-sm);
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--kora-shadow-lg);
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; }
+    .hero-photo::after {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(120% 90% at 30% 50%, transparent 40%, rgba(4,17,10,0.4) 100%);
+    }
+    .hero-content h1 { font-size: clamp(48px, 6vw, 88px); margin-bottom: 28px; }
+    .hero-actions { display: flex; gap: 16px; margin-top: 36px; flex-wrap: wrap; }
+    .hero-meta { margin-top: 56px; display: flex; gap: 48px; flex-wrap: wrap; border-top: 1px solid var(--kora-line); padding-top: 28px; }
+    .hero-meta .it { display: flex; flex-direction: column; gap: 4px; }
+    .hero-meta .v { font-family: var(--kora-font-display); font-style: italic; font-size: 28px; color: var(--kora-paper-100); line-height: 1; }
+    .hero-meta .k { font-family: var(--kora-font-ui); font-size: 10px; letter-spacing: var(--kora-track-label); text-transform: uppercase; color: var(--kora-text-muted); }
+
+    /* Section: stats */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    @media (max-width: 768px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+    .stat {
+      padding: 32px;
+      border: 1px solid var(--kora-line);
+      border-radius: var(--kora-radius-sm);
+      background: var(--kora-leaf-800);
+    }
+    .stat .num {
+      font-family: var(--kora-font-display);
+      font-size: 64px; line-height: 1;
+      color: var(--kora-paper-100);
+      letter-spacing: var(--kora-track-snug);
+    }
+    .stat .num em { font-style: italic; color: var(--kora-neon-soft); font-weight: 400; }
+    .stat .lbl { margin-top: 14px; }
+
+    /* Section: events */
+    .events-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+    /* Section: gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 180px;
+      gap: 12px;
+    }
+    @media (max-width: 768px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+    .gallery .cell {
+      background: var(--kora-leaf-700);
+      border: 1px solid var(--kora-line);
+      border-radius: var(--kora-radius-sm);
+      position: relative;
+      overflow: hidden;
+      background-image: repeating-linear-gradient(45deg, rgba(124, 255, 149, 0.04) 0 16px, transparent 16px 32px);
+    }
+    .gallery .cell.lg { grid-row: span 2; }
+    .gallery .cell .tag-mono {
+      position: absolute; left: 12px; top: 12px;
+      font-family: var(--kora-font-mono); font-size: 10px;
+      color: var(--kora-neon-soft);
+      background: rgba(4,17,10,0.7);
+      padding: 4px 9px; border-radius: var(--kora-radius-pill);
+      border: 1px solid var(--kora-line);
+    }
+    .gallery .cell.real img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    /* Section: experiences */
+    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 900px) { .tier-grid { grid-template-columns: 1fr; } }
+    .kora-tier ul { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+    .kora-tier li { font-size: 14px; color: var(--kora-text-dim); display: flex; gap: 10px; align-items: flex-start; }
+    .kora-tier li::before {
+      content: ""; width: 14px; height: 1px;
+      background: var(--kora-neon); opacity: 0.8;
+      margin-top: 10px; flex: 0 0 14px;
+    }
+    .kora-tier .price {
+      margin-top: 16px;
+      font-family: var(--kora-font-display);
+      font-size: 32px; line-height: 1;
+    }
+    .kora-tier .price em { font-style: italic; color: var(--kora-neon-soft); font-weight: 400; }
+    .kora-tier .price-suffix { font-family: var(--kora-font-ui); font-size: 10px; letter-spacing: var(--kora-track-label); text-transform: uppercase; color: var(--kora-text-muted); margin-left: 8px; }
+
+    /* Section: how to reserve */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 768px) { .steps { grid-template-columns: 1fr; } }
+    .step {
+      padding: 32px;
+      border: 1px solid var(--kora-line);
+      border-radius: var(--kora-radius-sm);
+      background: var(--kora-leaf-800);
+    }
+    .step .n {
+      font-family: var(--kora-font-display);
+      font-style: italic;
+      font-size: 48px;
+      color: var(--kora-neon-soft);
+      line-height: 1;
+      margin-bottom: 18px;
+    }
+    .step h4 { margin-bottom: 8px; }
+
+    /* Section: testimonials */
+    .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    @media (max-width: 900px) { .quotes { grid-template-columns: 1fr; } }
+    .quote {
+      padding: 36px;
+      border-left: 1px solid var(--kora-neon);
+      background: var(--kora-leaf-800);
+      border-radius: 0 var(--kora-radius-sm) var(--kora-radius-sm) 0;
+    }
+    .quote q {
+      font-family: var(--kora-font-display);
+      font-style: italic;
+      font-size: 22px;
+      line-height: 1.35;
+      quotes: """ """;
+      color: var(--kora-paper-100);
+    }
+    .quote .who {
+      margin-top: 22px;
+      font-family: var(--kora-font-ui);
+      font-size: 11px;
+      letter-spacing: var(--kora-track-label);
+      text-transform: uppercase;
+      color: var(--kora-text-muted);
+    }
+
+    /* Section: contact */
+    .contact-grid {
+      display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-fields { display: grid; gap: 28px; }
+    .map-placeholder {
+      aspect-ratio: 1 / 1.1;
+      background: var(--kora-leaf-700);
+      border: 1px solid var(--kora-line);
+      border-radius: var(--kora-radius-sm);
+      position: relative;
+      overflow: hidden;
+      background-image: repeating-linear-gradient(45deg, rgba(124,255,149,0.04) 0 16px, transparent 16px 32px);
+      display: grid; place-items: center;
+    }
+    .map-placeholder .ph {
+      font-family: var(--kora-font-mono);
+      font-size: 11px;
+      color: var(--kora-neon-soft);
+      background: rgba(4,17,10,0.7);
+      padding: 6px 10px; border-radius: var(--kora-radius-pill);
+      border: 1px solid var(--kora-line);
+    }
+
+    /* CTA final */
+    .final-cta {
+      text-align: center;
+      padding-block: 140px;
+      position: relative;
+      background:
+        radial-gradient(60% 80% at 50% 50%, rgba(52, 255, 90, 0.12) 0%, transparent 70%);
+    }
+    .final-cta h2 { font-size: clamp(40px, 5vw, 64px); margin-bottom: 32px; }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========== 00 · NAV ========== -->
+  <header class="kora-nav">
+    <div class="kora-container kora-nav-inner">
+      <a class="kora-brand" href="#hero">
+        <span class="kora-brand-dot"></span>
+        <span>Kora Events</span>
+      </a>
+      <nav class="kora-nav-links">
+        <a href="#salon">Salón</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#experiencias">Experiencias</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="kora-btn kora-btn--primary" href="https://wa.me/5435724458 02" target="_blank" rel="noopener">
+        Reservar
+        <svg class="kora-arrow" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 5h12M9 1l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- ========== 01 · HERO ========== -->
+  <section class="kora-hero" id="hero">
+    <div class="kora-container hero-stage">
+      <div class="hero-content">
+        <div class="kora-eyebrow">Salón de Eventos Premium</div>
+        <h1>Donde cada encuentro<br/>se <em>ilumina</em>.</h1>
+        <p class="lead">
+          Un espacio versátil en Río Segundo, pensado para cumpleaños, reuniones, clases y eventos corporativos. Vos elegís la experiencia, nosotros nos ocupamos del resto.
+        </p>
+        <div class="hero-actions">
+          <a class="kora-btn kora-btn--primary" href="#contacto">
+            Reservar fecha
+            <svg class="kora-arrow" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 5h12M9 1l4 4-4 4"/></svg>
+          </a>
+          <a class="kora-btn kora-btn--ghost" href="#salon">Conocer el salón</a>
+        </div>
+        <div class="hero-meta">
+          <div class="it"><div class="v">Río Segundo</div><div class="k">Córdoba · AR</div></div>
+          <div class="it"><div class="v">10 — 21 h</div><div class="k">Todos los días</div></div>
+          <div class="it"><div class="v">3</div><div class="k">Experiencias</div></div>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <img src="assets/kora-logo.png" alt="Cartel neón de Kora Events sobre pared de follaje" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 02 · STATS DEL SALÓN ========== -->
+  <section class="kora-section" id="salon">
+    <div class="kora-container">
+      <div class="kora-section-head">
+        <div class="kora-section-num">02 · El salón</div>
+        <div>
+          <h2>Un espacio pensado para <em>adaptarse</em>.</h2>
+          <p>Mobiliario reconfigurable, iluminación regulable y ambientes que se separan según el formato de tu evento.</p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="num"><em>120</em></div><div class="kora-label lbl">Personas máx.</div></div>
+        <div class="stat"><div class="num"><em>180</em> m²</div><div class="kora-label lbl">Superficie cubierta</div></div>
+        <div class="stat"><div class="num"><em>3</em></div><div class="kora-label lbl">Ambientes</div></div>
+        <div class="stat"><div class="num"><em>4 — 12</em> h</div><div class="kora-label lbl">Según experiencia</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 03 · EVENTOS ========== -->
+  <section class="kora-section" id="eventos">
+    <div class="kora-container">
+      <div class="kora-section-head">
+        <div class="kora-section-num">03 · Para qué eventos</div>
+        <div>
+          <h2>Eventos que <em>encajan</em> en Kora.</h2>
+          <p>El espacio se reconfigura para distintos formatos. Si tu evento no está listado, escribinos y vemos.</p>
+        </div>
+      </div>
+
+      <div class="events-grid">
+        <span class="kora-tag">Cumpleaños</span>
+        <span class="kora-tag">Reuniones privadas</span>
+        <span class="kora-tag">Clases &amp; talleres</span>
+        <span class="kora-tag">Eventos corporativos</span>
+        <span class="kora-tag">Lanzamientos</span>
+        <span class="kora-tag">Workshops</span>
+        <span class="kora-tag--accent kora-tag"><span class="kora-tag-pip"></span> Otros, consultanos</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 04 · GALERÍA ========== -->
+  <section class="kora-section">
+    <div class="kora-container">
+      <div class="kora-section-head">
+        <div class="kora-section-num">04 · Galería</div>
+        <div>
+          <h2>El salón, <em>en imágenes</em>.</h2>
+          <p>Fotos reales. Reemplazá estos placeholders con material propio del salón.</p>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <div class="cell lg real">
+          <img src="assets/kora-logo.png" alt="Pared neón Kora Events" />
+          <span class="tag-mono">PARED NEÓN</span>
+        </div>
+        <div class="cell"><span class="tag-mono">SALÓN VACÍO</span></div>
+        <div class="cell"><span class="tag-mono">MESA</span></div>
+        <div class="cell"><span class="tag-mono">BARRA</span></div>
+        <div class="cell"><span class="tag-mono">GENTE</span></div>
+        <div class="cell"><span class="tag-mono">DETALLE</span></div>
+        <div class="cell lg"><span class="tag-mono">VISTA AÉREA</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 05 · EXPERIENCIAS ========== -->
+  <section class="kora-section" id="experiencias">
+    <div class="kora-container">
+      <div class="kora-section-head">
+        <div class="kora-section-num">05 · Experiencias</div>
+        <div>
+          <h2>Tres formas de vivir tu <em>evento</em>.</h2>
+          <p>Elegí el nivel que mejor encaja. Todas las experiencias incluyen el salón, mobiliario base e iluminación general.</p>
+        </div>
+      </div>
+
+      <div class="tier-grid">
+        <div class="kora-tier">
+          <div class="kora-tier-label">
+            <span class="dot" style="background: transparent; border: 1.5px solid var(--kora-neon-soft); box-shadow: none;"></span>
+            Básica
+          </div>
+          <div class="kora-tier-name">Lo <em>esencial</em></div>
+          <div class="price"><em>$</em><span class="price-suffix">Consultar</span></div>
+          <p>Salón, mobiliario base y sonorización ambiente para que el día funcione sin complicaciones.</p>
+          <ul>
+            <li>4 horas de uso del salón</li>
+            <li>Mobiliario base (mesas + sillas)</li>
+            <li>Iluminación general</li>
+            <li>Sonorización ambiente</li>
+          </ul>
+          <a class="kora-btn kora-btn--ghost" href="#contacto" style="margin-top: 16px;">Consultar</a>
+        </div>
+
+        <div class="kora-tier">
+          <div class="kora-tier-label">
+            <span class="dot" style="background: var(--kora-neon-soft); box-shadow: 0 0 8px rgba(124,255,149,0.5);"></span>
+            Regular
+          </div>
+          <div class="kora-tier-name">El <em>equilibrio</em></div>
+          <div class="price"><em>$$</em><span class="price-suffix">Consultar</span></div>
+          <p>Todo lo básico más ambientación temática y soporte de equipo en montaje y desarmado.</p>
+          <ul>
+            <li>6 horas de uso del salón</li>
+            <li>Ambientación temática a elección</li>
+            <li>Barra opcional</li>
+            <li>Soporte en montaje y desarmado</li>
+          </ul>
+          <a class="kora-btn kora-btn--ghost" href="#contacto" style="margin-top: 16px;">Consultar</a>
+        </div>
+
+        <div class="kora-tier kora-tier--featured">
+          <div class="kora-tier-label"><span class="dot"></span> Premium</div>
+          <div class="kora-tier-name">La <em>experiencia</em></div>
+          <div class="price"><em>$$$</em><span class="price-suffix">Consultar</span></div>
+          <p>Producción integral, ambientación a medida y atención dedicada durante toda la noche.</p>
+          <ul>
+            <li>12 horas de uso del salón</li>
+            <li>Ambientación a medida</li>
+            <li>Catering &amp; DJ incluidos</li>
+            <li>Coordinador asignado</li>
+          </ul>
+          <a class="kora-btn kora-btn--primary" href="#contacto" style="margin-top: 16px;">
+            Reservar Premium
+            <svg class="kora-arrow" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 5h12M9 1l4 4-4 4"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 06 · CÓMO RESERVAR ========== -->
+  <section class="kora-section">
+    <div class="kora-container">
+      <div class="kora-section-head">
+        <div class="kora-section-num">06 · Cómo reservar</div>
+        <div>
+          <h2>Tres pasos y <em>listo</em>.</h2>
+          <p>Sin formularios largos. Te respondemos por WhatsApp en el día.</p>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="n">i.</div>
+          <h4>Contanos tu evento</h4>
+          <p>Fecha tentativa, cantidad de personas y qué tipo de evento. Por WhatsApp o email.</p>
+        </div>
+        <div class="step">
+          <div class="n">ii.</div>
+          <h4>Visitá el salón</h4>
+          <p>Coordinamos una visita para que veas el espacio y elijamos la experiencia que mejor encaja.</p>
+        </div>
+        <div class="step">
+          <div class="n">iii.</div>
+          <h4>Reservá la fecha</h4>
+          <p>Con una seña confirmamos la fecha. Después nos ocupamos del resto.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 32px; display: flex; gap: 16px; flex-wrap: wrap;">
+        <a class="kora-btn kora-btn--primary" href="https://wa.me/5435724458 02" target="_blank" rel="noopener">
+          Empezar por WhatsApp
+          <svg class="kora-arrow" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 5h12M9 1l4 4-4 4"/></svg>
+        </a>
+        <a class="kora-btn kora-btn--ghost" href="mailto:koraevents720@gmail.com">Escribirnos un mail</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 07 · TESTIMONIOS ========== -->
+  <section class="kora-section">
+    <div class="kora-container">
+      <div class="kora-section-head">
+        <div class="kora-section-num">07 · Testimonios</div>
+        <div>
+          <h2>Lo que dicen <em>quienes ya pasaron</em>.</h2>
+          <p>Reemplazar con quotes reales una vez recopilados.</p>
+        </div>
+      </div>
+
+      <div class="quotes">
+        <div class="quote">
+          <q>El salón se adaptó perfecto a un taller de 30 personas. Iluminación, sonido y atención impecables.</q>
+          <div class="who">María L. — Taller de fotografía</div>
+        </div>
+        <div class="quote">
+          <q>Festejamos los 40 con la experiencia Premium. La ambientación a medida hizo toda la diferencia.</q>
+          <div class="who">Tomás G. — Cumpleaños privado</div>
+        </div>
+        <div class="quote">
+          <q>Hicimos un lanzamiento corporativo y el equipo de Kora resolvió cada detalle sin preguntarnos dos veces.</q>
+          <div class="who">Sofía R. — Estudio jurídico</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 08 · CONTACTO ========== -->
+  <section class="kora-section" id="contacto">
+    <div class="kora-container">
+      <div class="kora-section-head">
+        <div class="kora-section-num">08 · Ubicación &amp; Contacto</div>
+        <div>
+          <h2>Estamos en <em>Río Segundo</em>.</h2>
+          <p>Calle Río Cuarto 1220, Córdoba, Argentina. Atendemos todos los días entre las 10 y las 21 h.</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-fields">
+          <div class="kora-field">
+            <span class="kora-field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-7-7.5-7-13a7 7 0 1 1 14 0c0 5.5-7 13-7 13z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+            <div>
+              <div class="kora-field-label">Ubicación</div>
+              <div class="kora-field-value">Calle Río Cuarto 1220<span class="sub">Río Segundo · Córdoba, Argentina</span></div>
+            </div>
+          </div>
+          <div class="kora-field">
+            <span class="kora-field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A14 14 0 0 1 4 7a2 2 0 0 1 1-3z"/></svg></span>
+            <div>
+              <div class="kora-field-label">Teléfono · WhatsApp</div>
+              <div class="kora-field-value"><a href="https://wa.me/5435724458 02">+54 3572 44-5802</a><span class="sub">Todos los días, 10 a 21 h</span></div>
+            </div>
+          </div>
+          <div class="kora-field">
+            <span class="kora-field-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <div>
+              <div class="kora-field-label">Email</div>
+              <div class="kora-field-value"><a href="mailto:koraevents720@gmail.com">koraevents720@gmail.com</a><span class="sub">Consultas y presupuestos</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-placeholder">
+          <span class="ph">MAPA · embeber Google Maps</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 09 · CTA FINAL ========== -->
+  <section class="final-cta">
+    <div class="kora-container">
+      <div class="kora-eyebrow" style="justify-content: center; display: inline-flex;">Reservas abiertas 2026</div>
+      <h2 style="margin-top: 18px;">Reservá tu fecha,<br/>nosotros nos ocupamos del <em>resto</em>.</h2>
+      <div style="margin-top: 36px; display: inline-flex; gap: 16px; flex-wrap: wrap;">
+        <a class="kora-btn kora-btn--primary" href="https://wa.me/5435724458 02" target="_blank" rel="noopener">
+          Reservar por WhatsApp
+          <svg class="kora-arrow" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 5h12M9 1l4 4-4 4"/></svg>
+        </a>
+        <a class="kora-btn kora-btn--ghost" href="mailto:koraevents720@gmail.com">Pedir presupuesto</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 10 · FOOTER ========== -->
+  <footer class="kora-footer">
+    <div class="kora-container" style="display: flex; gap: 16px; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+      <span>Kora Events · Río Segundo, Córdoba · 2026</span>
+      <span>koraevents720@gmail.com · +54 3572 44-5802</span>
+    </div>
+  </footer>
+
+</body>
+</html>

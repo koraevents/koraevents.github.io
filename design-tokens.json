@@ -1,0 +1,195 @@
+{
+  "$meta": {
+    "name": "Kora Events Design System",
+    "version": "1.0.0",
+    "updated": "2026-05-14",
+    "format": "design-tokens",
+    "description": "Tokens del sistema visual de Kora Events. Estructura compatible con la propuesta del W3C Design Tokens. Importar con cualquier transformador (style-dictionary, theo, tokens-studio)."
+  },
+
+  "color": {
+    "neon": {
+      "base":  { "value": "#34ff5a", "description": "Acento principal. CTAs primarios, focus rings, glyphs activos. NUNCA como fondo de bloque grande." },
+      "soft":  { "value": "#7cff95", "description": "Cursivas serif resaltadas, hover de botón primario, brillos." },
+      "deep":  { "value": "#18b73a", "description": "Variante saturada para texto sobre fondos muy claros." }
+    },
+    "leaf": {
+      "900": { "value": "#04110a", "description": "Fondo base (body) en modo oscuro." },
+      "800": { "value": "#061a0c", "description": "Superficie elevada / sección destacada." },
+      "700": { "value": "#0a1e10", "description": "Fondo de card." },
+      "600": { "value": "#0f2c18" },
+      "500": { "value": "#163d23" },
+      "400": { "value": "#2d6a3a", "description": "Para acentos verdes de baja saturación." }
+    },
+    "paper": {
+      "50":  { "value": "#f8f5ee", "description": "Fondo en modo claro." },
+      "100": { "value": "#f4efe6", "description": "Color de texto principal sobre fondo oscuro." },
+      "200": { "value": "#e6ddc8" },
+      "300": { "value": "#cdbfa6", "description": "Texto secundario / dim." },
+      "400": { "value": "#9b8f78" }
+    },
+    "ink": {
+      "700": { "value": "rgba(244, 239, 230, 0.78)", "description": "Body copy sobre fondo oscuro." },
+      "500": { "value": "rgba(244, 239, 230, 0.58)", "description": "Texto muted." },
+      "300": { "value": "rgba(244, 239, 230, 0.32)" }
+    },
+    "line": {
+      "default": { "value": "rgba(244, 239, 230, 0.12)" },
+      "strong":  { "value": "rgba(244, 239, 230, 0.22)" }
+    },
+    "state": {
+      "danger":  { "value": "#ff7a7a" },
+      "success": { "value": "#34ff5a" }
+    }
+  },
+
+  "typography": {
+    "$rules": {
+      "max-families-on-screen": 3,
+      "italic-rule": "Sólo usar cursiva serif en el verbo o concepto clave del título (1–2 palabras). Nunca cursiva en cuerpo de texto.",
+      "uppercase-rule": "Sólo Jost en uppercase, y nunca frases de más de 5 palabras en uppercase.",
+      "line-length-max": "65ch para body, 28ch para titulares."
+    },
+    "family": {
+      "display": {
+        "value": "Cormorant Garamond",
+        "stack": "'Cormorant Garamond', Georgia, 'Times New Roman', serif",
+        "source": "Google Fonts",
+        "import-url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap",
+        "weights-used": [400, 500, 600],
+        "styles-used": ["normal", "italic"],
+        "use-for": ["h1", "h2", "h3", "h4", "hero-headline", "quote", "pillar-name", "tier-name"],
+        "do": ["Italic para 1 palabra clave del titular", "Pesos 400-500 para titulares grandes", "Tracking ligeramente cerrado (-0.5%)"],
+        "dont": ["No usar para body o párrafos", "No usar pesos 700+", "No combinar con otro serif"]
+      },
+      "ui": {
+        "value": "Jost",
+        "stack": "'Jost', system-ui, -apple-system, sans-serif",
+        "source": "Google Fonts",
+        "import-url": "https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap",
+        "weights-used": [400, 500],
+        "styles-used": ["normal"],
+        "use-for": ["eyebrows", "labels", "navigation", "buttons", "tags-uppercase", "section-numbers"],
+        "always-uppercase": true,
+        "tracking": "0.24em a 0.42em",
+        "do": ["Usar en UPPERCASE siempre", "Tamaños 10-14 px", "Letter-spacing amplio (0.24em+)"],
+        "dont": ["No usar en minúsculas", "No usar para body", "No usar para titulares grandes"]
+      },
+      "body": {
+        "value": "Outfit",
+        "stack": "'Outfit', system-ui, -apple-system, sans-serif",
+        "source": "Google Fonts",
+        "import-url": "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap",
+        "weights-used": [300, 400, 500],
+        "styles-used": ["normal"],
+        "use-for": ["body", "p", "list-items", "tags-no-uppercase", "input-values", "card-descriptions"],
+        "tracking": "0",
+        "line-height": "1.55 para body, 1.35 para campos compactos",
+        "do": ["Peso 300 para párrafos largos", "Peso 400-500 para botones y datos", "Line-height generoso (1.55)"],
+        "dont": ["No usar en uppercase (eso es Jost)", "No usar peso 700 excepto en datos numéricos destacados"]
+      },
+      "mono": {
+        "value": "JetBrains Mono",
+        "stack": "'JetBrains Mono', ui-monospace, monospace",
+        "source": "Google Fonts",
+        "import-url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap",
+        "weights-used": [400, 500],
+        "use-for": ["hex-codes", "specs", "code", "captions-tecnicas"]
+      }
+    },
+    "import-all": {
+      "google-fonts-url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+      "html-snippet": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin><link href=\"https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap\" rel=\"stylesheet\">",
+      "css-import": "@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');"
+    },
+    "size": {
+      "xs":   { "value": "11px" },
+      "sm":   { "value": "13px" },
+      "base": { "value": "15px" },
+      "md":   { "value": "17px" },
+      "lg":   { "value": "20px" },
+      "xl":   { "value": "28px" },
+      "2xl":  { "value": "36px" },
+      "3xl":  { "value": "48px" },
+      "4xl":  { "value": "64px" },
+      "5xl":  { "value": "96px" }
+    },
+    "tracking": {
+      "tight":   { "value": "-0.012em" },
+      "snug":    { "value": "-0.005em" },
+      "normal":  { "value": "0" },
+      "wide":    { "value": "0.04em" },
+      "ui":      { "value": "0.24em" },
+      "label":   { "value": "0.32em" },
+      "eyebrow": { "value": "0.42em" }
+    },
+    "line-height": {
+      "tight":  { "value": "1.02" },
+      "snug":   { "value": "1.15" },
+      "normal": { "value": "1.35" },
+      "body":   { "value": "1.55" }
+    }
+  },
+
+  "spacing": {
+    "1":  { "value": "4px" },
+    "2":  { "value": "8px" },
+    "3":  { "value": "12px" },
+    "4":  { "value": "16px" },
+    "5":  { "value": "24px" },
+    "6":  { "value": "32px" },
+    "7":  { "value": "48px" },
+    "8":  { "value": "64px" },
+    "9":  { "value": "96px" },
+    "10": { "value": "128px" },
+    "$rule": "Todo múltiplo de 8 (excepto 4 para detalles finos)."
+  },
+
+  "layout": {
+    "container":        { "value": "1200px" },
+    "container-gutter": { "value": "32px" },
+    "section-py":       { "value": "110px" },
+    "section-py-mobile":{ "value": "64px" },
+    "breakpoint": {
+      "sm": { "value": "640px" },
+      "md": { "value": "768px" },
+      "lg": { "value": "1024px" },
+      "xl": { "value": "1280px" }
+    }
+  },
+
+  "radius": {
+    "xs":   { "value": "2px" },
+    "sm":   { "value": "4px",  "use-for": ["cards", "inputs"] },
+    "md":   { "value": "8px" },
+    "lg":   { "value": "16px" },
+    "pill": { "value": "999px", "use-for": ["buttons", "tags", "chips"] }
+  },
+
+  "shadow": {
+    "sm":     { "value": "0 1px 0 rgba(255,255,255,0.04) inset, 0 4px 12px -4px rgba(0,0,0,0.5)" },
+    "md":     { "value": "0 1px 0 rgba(255,255,255,0.06) inset, 0 18px 40px -16px rgba(0,0,0,0.6)" },
+    "lg":     { "value": "0 1px 0 rgba(255,255,255,0.06) inset, 0 30px 80px -30px rgba(0,0,0,0.7)" },
+    "glow-sm":{ "value": "0 0 12px rgba(52, 255, 90, 0.35)" },
+    "glow-md":{ "value": "0 0 24px rgba(52, 255, 90, 0.35)" },
+    "glow-lg":{ "value": "0 0 48px rgba(52, 255, 90, 0.3)" }
+  },
+
+  "motion": {
+    "ease":         { "value": "cubic-bezier(0.2, 0.7, 0.2, 1)" },
+    "duration-fast":{ "value": "150ms" },
+    "duration-base":{ "value": "220ms" },
+    "duration-slow":{ "value": "420ms" }
+  },
+
+  "ratio": {
+    "color-distribution": {
+      "value": "70/25/5",
+      "description": "70% verdes oscuros (fondos), 25% papel/blanco (texto), 5% neón (acentos). El neón nunca es protagonista de fondo."
+    },
+    "contrast-min": {
+      "value": "4.5:1",
+      "description": "WCAG AA. El neón sólo aparece sobre fondos leaf-700 o más oscuros."
+    }
+  }
+}
